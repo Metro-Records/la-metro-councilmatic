@@ -44,6 +44,7 @@ env = environ.Env(
     LEGISTAR_TOKEN=(str, ""),
     TRANSLATION_SUITE_URL=(str, ""),
     TRANSLATION_API_KEY=(str, ""),
+    PIC_BASE_URL=(str, "https://pic.datamade.us/lametro/document/"),
 )
 
 # Core Django Settings
@@ -234,7 +235,7 @@ MERGE_ENDPOINT = env("MERGE_ENDPOINT")
 # Third Party Services
 
 # - Document caching service
-PIC_BASE_URL = "https://pic.datamade.us/lametro/document/"
+PIC_BASE_URL = env("PIC_BASE_URL")
 FLUSH_KEY = env("FLUSH_KEY")
 REFRESH_KEY = env("REFRESH_KEY")
 API_KEY = env("API_KEY")
