@@ -161,10 +161,14 @@ class LAMetroEventDetail(EventDetailView):
         event = context["event"]
 
         if self.request.user.is_authenticated:
-            context["legistar_ok"] = requests.head(
-                "https://metro.legistar.com/calendar.aspx"
-            ).ok
-            context["event_ok"] = EventService.assert_consistent_with_api(event)
+            try:
+                context["legistar_ok"] = requests.head(
+                    "https://metro.legistar.com/calendar.aspx", timeout=5
+                ).ok
+                context["event_ok"] = EventService.assert_consistent_with_api(event)
+            except requests.exceptions.RequestException:
+                context["legistar_ok"] = False
+                context["event_ok"] = False
 
         context["minutes"] = EventService.get_minutes(event)
         context["related_board_reports"] = EventService.get_related_board_reports(event)
